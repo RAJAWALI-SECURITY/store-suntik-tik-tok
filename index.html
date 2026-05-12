@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAFZ STORE TIK TOK - Order Via WA & Join Discord</title>
+    
+    <!-- Mengambil Font dari Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- RESET & VARIABLES --- */
+        :root {
+            --bg-color: #0f0f13;
+            --card-bg: #1a1a20;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b0;
+            --accent-gold: #d4af37;
+            
+            /* Warna Kategori */
+            --indo-gradient: linear-gradient(135deg, var(--tiktok-cyan), var(--tiktok-pink));
+            --global-gradient: linear-gradient(135deg, #4facfe 0%, #00f2ea 100%);
+            --normal-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            
+            /* Warna Sosial */
+            --discord-blue: #5865F2; 
+            
+            --tiktok-cyan: #00f2ea;
+            --tiktok-pink: #ff0050;
+            --global-blue: #4facfe;
+            --normal-purple: #f5576c;
+
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-bottom: 100px; /* Space for floating buttons */
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3 { font-family: 'Cinzel', serif; font-weight: 700; }
+
+        /* --- HEADER --- */
+        header {
+            background: rgba(15, 15, 19, 0.95);
+            padding: 15px 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            background: var(--indo-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+
+        nav { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+        nav ul { list-style: none; display: flex; gap: 15px; flex-wrap: wrap; }
+        nav a { color: var(--text-secondary); text-decoration: none; font-size: 0.85rem; transition: 0.3s; }
+        nav a:hover { color: #fff; }
+
+        /* Container untuk Tombol Sosial di Header */
+        .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap;}
+
+        /* Tombol Testimoni di Header */
+        .btn-header-testimoni {
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .btn-header-testimoni:hover {
+            background: var(--accent-gold);
+            color: #000;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Tombol Discord di Header */
+        .btn-header-discord {
+            border: 1px solid var(--discord-blue);
+            color: var(--discord-blue);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .btn-header-discord:hover {
+            background: var(--discord-blue);
+            color: #fff;
+            box-shadow: 0 0 10px rgba(88, 101, 242, 0.4);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding: 140px 5% 40px;
+            text-align: center;
+            background: radial-gradient(circle at center, #252530 0%, var(--bg-color) 70%);
+        }
+        .hero h1 { font-size: 2.2rem; margin-bottom: 15px; line-height: 1.2; }
+        .hero span { color: var(--accent-gold); }
+
+        .category-title {
+            margin: 40px 0 20px;
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            display: inline-block;
+            padding-bottom: 5px;
+            width: 100%;
+        }
+        
+        .category-wrapper { display: flex; justify-content: center; width: 100%; }
+
+        /* --- SERVICES GRID --- */
+        .services {
+            padding: 10px 5% 30px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            width: 100%;
+            max-width: 320px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover { transform: translateY(-5px); }
+
+        /* Border Atas Sesuai Kategori */
+        .card.indo::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: var(--indo-gradient); }
+        .card.global::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: var(--global-gradient); }
+        .card.normal::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: var(--normal-gradient); }
+
+        .card.indo:hover { border-color: rgba(0, 242, 234, 0.3); }
+        .card.global:hover { border-color: rgba(79, 172, 254, 0.3); }
+        .card.normal:hover { border-color: rgba(245, 87, 108, 0.3); }
+
+        .card-icon { font-size: 1.8rem; margin-bottom: 10px; }
+        .card.indo .card-icon { color: var(--tiktok-cyan); }
+        .card.global .card-icon { color: var(--global-blue); }
+        .card.normal .card-icon { color: var(--normal-purple); }
+
+        .card-title { font-size: 1.1rem; margin-bottom: 8px; color: var(--text-primary); }
+        .card-desc { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; }
+
+        .price-info {
+            font-size: 0.75rem;
+            color: var(--accent-gold);
+            margin-bottom: 15px;
+            font-weight: 600;
+            background: rgba(212, 175, 55, 0.1);
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        /* --- FORM CONTROLS --- */
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 6px; font-size: 0.85rem; color: var(--text-secondary); }
+
+        .input-wrapper { position: relative; }
+
+        input[type="number"] {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        input[type="number"]:focus { outline: none; border-color: #fff; }
+        .card.indo input:focus { border-color: var(--tiktok-cyan); }
+        .card.global input:focus { border-color: var(--global-blue); }
+        .card.normal input:focus { border-color: var(--normal-purple); }
+
+        input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+        .error-msg { color: var(--tiktok-pink); font-size: 0.7rem; margin-top: 4px; min-height: 16px; opacity: 0; transition: opacity 0.3s; }
+        .error-msg.visible { opacity: 1; }
+
+        .total-price { margin-top: auto; text-align: right; margin-bottom: 10px; padding-top: 10px; }
+        .total-price span { display: block; font-size: 0.75rem; color: var(--text-secondary); }
+        .total-price strong { display: block; font-size: 1.2rem; font-weight: 700; }
+        
+        .card.indo .total-price strong { color: var(--tiktok-cyan); }
+        .card.global .total-price strong { color: var(--global-blue); }
+        .card.normal .total-price strong { color: var(--normal-purple); }
+
+        .btn-order {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .card.indo .btn-order { background: var(--indo-gradient); }
+        .card.global .btn-order { background: var(--global-gradient); }
+        .card.normal .btn-order { background: var(--normal-gradient); }
+
+        .btn-order:hover { opacity: 0.9; transform: scale(1.02); }
+        .btn-order:disabled { background: #333; color: #777; cursor: not-allowed; transform: none; }
+
+        /* --- FOOTER --- */
+        footer { 
+            text-align: center; 
+            padding: 40px 5%; 
+            color: var(--text-secondary); 
+            font-size: 0.9rem; 
+            border-top: 1px solid rgba(255, 255, 255, 0.05); 
+            margin-top: 30px; 
+        }
+        .footer-social-links { margin-top: 15px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;}
+        
+        .footer-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .footer-link:hover { color: #fff; }
+        .footer-link.testimoni { color: var(--accent-gold); }
+        .footer-link.discord { color: var(--discord-blue); }
+
+        /* --- FLOATING BUTTON (TESTIMONI) --- */
+        .fab-testimoni {
+            position: fixed;
+            bottom: 90px;
+            right: 30px;
+            background: var(--accent-gold);
+            color: #0f0f13;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.5);
+            z-index: 1950;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+        .fab-testimoni:hover { transform: scale(1.1) rotate(10deg); }
+
+        /* --- FLOATING BUTTON (DISCORD) --- */
+        .fab-discord {
+            position: fixed;
+            bottom: 160px; /* Di atas Testimoni */
+            right: 30px;
+            background: var(--discord-blue);
+            color: #fff;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(88, 101, 242, 0.5);
+            z-index: 1950;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+        .fab-discord:hover { transform: scale(1.1) rotate(-10deg); }
+
+        /* --- TOAST --- */
+        #toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 2000; }
+        .toast {
+            background: var(--card-bg);
+            border-left: 4px solid var(--tiktok-cyan);
+            color: #fff;
+            padding: 12px 18px;
+            margin-top: 10px;
+            border-radius: 4px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            min-width: 250px;
+            font-size: 0.9rem;
+            animation: slideIn 0.3s ease forwards;
+        }
+        @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.8rem; }
+            .card { max-width: 100%; }
+            .header-actions { width: 100%; margin-top: 10px; justify-content: center;}
+            .btn-header-testimoni, .btn-header-discord { flex: 1; justify-content: center; }
+            nav { flex-direction: column; align-items: flex-start; width: 100%;}
+            nav ul { width: 100%; justify-content: space-between; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">RAFZ STORE TIK TOK</div>
+        <nav>
+            <ul>
+                <li><a href="#">Beranda</a></li>
+                <li><a href="#indo-section">Indonesia</a></li>
+                <li><a href="#global-section">Orang Luar</a></li>
+                <li><a href="#normal-section">Normal</a></li>
+            </ul>
+            
+            <div class="header-actions">
+                <!-- Tombol Testimoni WA -->
+                <a href="https://whatsapp.com/channel/0029Vb8B2Jj59Pwb3qo7553d" target="_blank" class="btn-header-testimoni">
+                    ⭐ Testimoni
+                </a>
+                <!-- Tombol Discord (BARU) -->
+                <a href="https://discord.gg/bu2f3RzBCv" target="_blank" class="btn-header-discord">
+                    🎮 Discord
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Tombol Melayang Testimoni -->
+    <a href="https://whatsapp.com/channel/0029Vb8B2Jj59Pwb3qo7553d" target="_blank" class="fab-testimoni" title="Join Saluran Testimoni WA">
+        💬
+    </a>
+
+    <!-- Tombol Melayang Discord (BARU) -->
+    <a href="https://discord.gg/bu2f3RzBCv" target="_blank" class="fab-discord" title="Join Server Discord">
+        🎮
+    </a>
+
+    <main>
+        <section class="hero">
+            <h1>Sosial Media <br> <span>Premium Services</span></h1>
+            <p style="color:#a0a0b0; font-size: 0.9rem;">Jasa Followers, Likes, Views, Shares, dan Saves Terlengkap.</p>
+        </section>
+
+        <!-- KATEGORI INDONESIA -->
+        <div class="category-wrapper" id="indo-section">
+            <h2 class="category-title">TIK TOK INDONESIA</h2>
+        </div>
+        <section class="services">
+            <!-- Followers Indo -->
+            <div class="card indo">
+                <div class="card-icon">👥</div>
+                <h3 class="card-title">Followers Indo</h3>
+                <div class="card-desc">Real user dari Indonesia.</div>
+                <div class="price-info">100 Fol = 20k</div>
+                <div class="form-group">
+                    <label>Jumlah</label>
+                    <input type="number" class="calc-input" data-type="indo-followers" placeholder="Min. 100">
+                    <div class="error-msg">Min. 100</div>
+                </div>
+                <div class="total-price"><span>Total</span><strong class="price-display">Rp 0</strong></div>
+                <button class="btn-order btn-trigger">Pesan</button>
+            </div>
+            <!-- Likes Indo -->
+            <div class="card indo">
+                <div class="card-icon">❤️</div>
+                <h3 class="card-title">Likes Indo</h3>
+                <div class="card-desc">Likes stabil untuk FYP.</div>
+                <div class="price-info">1k Like = 20k</div>
+                <div class="form-group">
+                    <label>Jumlah</label>
+                    <input type="number" class="calc-input" data-type="indo-likes" placeholder="Min. 1000">
+                    <div class="error-msg">Min. 1.000</div>
+                </div>
+                <div class="total-price"><span>Total</span><strong class="price-display">Rp 0</strong></div>
+                <button class="btn-order btn-trigger">Pesan</button>
+            </div>
+        </section>
+
+        <!-- KATEGORI ORANG LUAR -->
+        <div class="category-wrapper" id="global-section">
+            <h2 class="category-title">TIK TOK ORANG LUAR</h2>
+        </div>
+        <section class="services">
+            <!-- Followers Luar -->
+            <div class="card global">
+                <div class="card-icon">🌍</div>
+                <h3 class="card-title">Followers Luar</h3>
+                <div class="card-desc">Worldwide followers.</div>
+                <div class="price-info">100 Fol = 15k</div>
+                <div class="form-group">
+                    <label>Jumlah</label>
+                    <input type="number" class="calc-input" data-type="global-followers" placeholder="Min. 100">
+                    <div class="error-msg">Min. 100</div>
+                </div>
+                <div class="total-price"><span>Total</span><strong class="price-display">Rp 0</strong></div>
+                <button class="btn-order btn-trigger">Pesan</button>
+            </div>
+            <!-- Likes Luar -->
+            <div class="card global">
+                <div class="card-icon">🌏</div>
+                <h3 class="card-title">Likes Luar</h3>
+                <div class="card-desc">Global likes boost.</div>
+                <div class="price-info">1k Like = 10k</div>
+                <div class="form-group">
+                    <label>Jumlah</label>
+                    <input type="number" class="calc-input" data-type="global-likes" placeholder="Min. 1000">
+                    <div class="error-msg">Min. 1.000</div>
+                </div>
+                <div class="total-price"><span>Total</span><strong class="price-display">Rp 0</strong></div>
+                <button class="btn-order btn-trigger">Pesan</button>
+            </div>
+        </section>
+
+        <!-- KATEGORI NORMAL -->
+        <div class="category-wrapper" id="normal-section">
+            <h2 class="category-title">TIK TOK NORMAL</h2>
+        </div>
+        <section class="services">
+            <!-- View Normal -->
+            <div class="card normal">
+                <div class="card-icon">👁️</div>
+                <h3 class="card-title">Views Normal</h3>
+                <div class="card-desc">Penambah view cepat.</div>
+                <div class="price-info">5k View = 10k</div>
+                <div class="form-group">
+                    <label>Jumlah</label>
+                    <input type="number" class="calc-input" data-type="normal-views" placeholder="Min. 5000">
+                    <div class="error-msg">Min. 5.000</div>
+                </div>
+                <div class="total-price"><span>Total</span><strong class="price-display">Rp 0</strong></div>
+                <button class="btn-order btn-trigger">Pesan</button>
+            </div>
+            <!-- Share Normal -->
+            <div class="card normal">
+                <div class="card-icon">📤</div>
+                <h3 class="card-title">Share Normal</h3>
+                <div class="card-desc">Tingkatkan viralitas.</div>
+                <div class="price-info">1k Share = 10k</div>
+                <div class="form-group">
+                    <label>Jumlah</label>
+                    <input type="number" class="calc-input" data-type="normal-shares" placeholder="Min. 1000">
+                    <div class="error-msg">Min. 1.000</div>
+                </div>
+                <div class="total-price"><span>Total</span><strong class="price-display">Rp 0</strong></div>
+                <button class="btn-order btn-trigger">Pesan</button>
+            </div>
+            <!-- Save Normal -->
+            <div class="card normal">
+                <div class="card-icon">📥</div>
+                <h3 class="card-title">Save Normal</h3>
+                <div class="card-desc">Konten disimpan user.</div>
+                <div class="price-info">1k Save = 10k</div>
+                <div class="form-group">
+                    <label>Jumlah</label>
+                    <input type="number" class="calc-input" data-type="normal-saves" placeholder="Min. 1000">
+                    <div class="error-msg">Min. 1.000</div>
+                </div>
+                <div class="total-price"><span>Total</span><strong class="price-display">Rp 0</strong></div>
+                <button class="btn-order btn-trigger">Pesan</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 RAFZ STORE TIK TOK. All Rights Reserved.</p>
+        <div class="footer-social-links">
+            <a href="https://whatsapp.com/channel/0029Vb8B2Jj59Pwb3qo7553d" target="_blank" class="footer-link testimoni">⭐ Saluran Testimoni WA</a>
+            <span style="color: #555;">|</span>
+            <a href="https://discord.gg/bu2f3RzBCv" target="_blank" class="footer-link discord">🎮 Join Discord Server</a>
+        </div>
+    </footer>
+
+    <!-- Toast Container (Hanya untuk Error) -->
+    <div id="toast-container"></div>
+
+    <script>
+        // --- KONFIGURASI PRODUK ---
+        const products = {
+            // Indonesia
+            'indo-followers': { min: 100, pricePerUnit: 200, name: 'Followers Indonesia' },
+            'indo-likes':     { min: 1000, pricePerUnit: 20, name: 'Likes Indonesia' },
+            // Global
+            'global-followers': { min: 100, pricePerUnit: 150, name: 'Followers Luar' },
+            'global-likes':     { min: 1000, pricePerUnit: 10, name: 'Likes Luar' },
+            // Normal
+            'normal-views':   { min: 5000, pricePerUnit: 2, name: 'Views Normal' },
+            'normal-shares':  { min: 1000, pricePerUnit: 10, name: 'Shares Normal' },
+            'normal-saves':   { min: 1000, pricePerUnit: 10, name: 'Saves Normal' }
+        };
+
+        const formatter = new Intl.NumberFormat('id-ID', {
+            style: 'currency',
+            currency: 'IDR',
+            minimumFractionDigits: 0
+        });
+
+        // --- EVENT LISTENERS ---
+        document.querySelectorAll('.calc-input').forEach(input => {
+            input.addEventListener('input', function() { calculatePrice(this); });
+        });
+
+        document.querySelectorAll('.btn-trigger').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const card = this.closest('.card');
+                const input = card.querySelector('.calc-input');
+                const priceDisplay = card.querySelector('.price-display');
+                const type = input.getAttribute('data-type');
+                const config = products[type];
+
+                // Cek Validasi Minimum
+                if (input.value < config.min || input.value === '') {
+                    showToast('Gagal: Jumlah pesanan kurang dari minimal.', 'error');
+                } else {
+                    // --- LOGIKA REDIRECT WHATSAPP ---
+                    
+                    // 1. Ambil Data
+                    const serviceName = config.name;
+                    const quantity = input.value;
+                    const price = priceDisplay.textContent;
+                    const testimonialLink = "https://whatsapp.com/channel/0029Vb8B2Jj59Pwb3qo7553d";
+
+                    // 2. Format Pesan
+                    // Menggunakan %0A untuk baris baru
+                    const message = `1. Paket orderan yang di pesan: ${serviceName}%0A2. Total jumlah yang di pesan: ${quantity}%0A3. Total harga: ${price}%0A%0A*Jangan lupa join saluran wa testimoni:*%0A${testimonialLink}`;
+
+                    // 3. Nomor Tujuan
+                    const phoneNumber = "6281959369040"; 
+
+                    // 4. Buka WhatsApp
+                    const waUrl = `https://wa.me/${phoneNumber}?text=${message}`;
+                    window.open(waUrl, '_blank');
+                }
+            });
+        });
+
+        // --- LOGIC KALKULASI HARGA ---
+        function calculatePrice(inputElement) {
+            const type = inputElement.getAttribute('data-type');
+            const config = products[type];
+            const val = parseInt(inputElement.value);
+            
+            const errorMsg = inputElement.parentElement.nextElementSibling;
+            const priceDisplay = inputElement.closest('.card').querySelector('.price-display');
+            const btn = inputElement.closest('.card').querySelector('.btn-order');
+
+            if (isNaN(val) || val === 0) {
+                errorMsg.classList.remove('visible');
+                priceDisplay.textContent = 'Rp 0';
+                btn.disabled = true;
+                return;
+            }
+
+            if (val < config.min) {
+                errorMsg.classList.add('visible');
+                priceDisplay.textContent = 'Rp 0';
+                btn.disabled = true;
+            } else {
+                errorMsg.classList.remove('visible');
+                btn.disabled = false;
+                const total = val * config.pricePerUnit;
+                priceDisplay.textContent = formatter.format(total);
+            }
+        }
+
+        // --- TOAST NOTIFICATION (Untuk Error Saja) ---
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            const icon = type === 'success' ? '✅' : '⚠️';
+            
+            if(type === 'error') toast.style.borderLeftColor = 'var(--tiktok-pink)';
+            toast.innerHTML = `<span style="margin-right:10px">${icon}</span> ${message}`;
+            
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
